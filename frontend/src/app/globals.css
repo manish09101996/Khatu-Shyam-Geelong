@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+    --font-cormorant: "Cormorant Garamond", Georgia, serif;
+    --font-cinzel: "Cinzel", "Cormorant Garamond", Georgia, serif;
+    --font-hindi: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #fff9f0;

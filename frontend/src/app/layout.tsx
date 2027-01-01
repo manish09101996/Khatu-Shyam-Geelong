@@ -1,42 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import {
-  Cinzel,
-  Cormorant_Garamond,
-  Inter,
-  Noto_Sans_Devanagari,
-} from "next/font/google";
 import "./globals.css";
 import { fetchBootstrapData } from "@/lib/api";
 import { SiteProvider } from "@/components/providers/SiteProvider";
 import { PublicShell } from "@/components/layout/PublicShell";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const hindi = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hindi",
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await fetchBootstrapData();
@@ -123,11 +90,14 @@ export default async function RootLayout({
   };
 
   return (
-    <html
-      lang="en-AU"
-      className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} ${hindi.variable}`}
-    >
+    <html lang="en-AU">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
