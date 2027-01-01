@@ -1,0 +1,37 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Environment files & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.mysql.example
+
+# Frontend build / deps
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/.vercel
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Backend deps / runtime data
+backend/vendor/
+backend/node_modules/
+backend/database/database.sqlite
+backend/database/*.sqlite-journal
+backend/public/storage
+backend/storage/logs/*.log
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+!backend/storage/framework/cache/.gitignore
+!backend/storage/framework/sessions/.gitignore
+!backend/storage/framework/views/.gitignore
+!backend/storage/logs/.gitignore

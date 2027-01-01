@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff9f0;
+    color: #302020;
+  }
+
+  body {
+    background-color: #fff9f0;
+    color: #302020;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #302020;
+  }
+
+  ::selection {
+    background-color: #d4af37;
+    color: #302020;
+  }
+}
+
+/* Subtle sacred temple arch & border helpers */
+.temple-card {
+  background: #fffdf9;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 10px 30px -16px rgba(71, 0, 0, 0.14);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.temple-card:hover {
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 18px 42px -18px rgba(71, 0, 0, 0.22);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.85) 50%,
+    transparent 100%
+  );
+}
+
+.lotus-surface {
+  background-color: #fff9f0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.06) 0, transparent 28%),
+    radial-gradient(circle at 88% 80%, rgba(128, 0, 0, 0.04) 0, transparent 32%),
+    url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.09' stroke-width='0.9'%3E%3Cpath d='M48 16c6 10 6 20 0 30-6-10-6-20 0-30z'/%3E%3Cpath d='M48 46c-10-6-19-4-25 4 9 4 19 3 25-4z'/%3E%3Cpath d='M48 46c10-6 19-4 25 4-9 4-19 3-25-4z'/%3E%3Ccircle cx='48' cy='48' r='2.2'/%3E%3Cpath d='M0 48h10M86 48h10M48 0v10M48 86v10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.maroon-surface {
+  background-color: #5b0000;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.12) 0, transparent 42%),
+    radial-gradient(circle at 85% 95%, rgba(128, 0, 0, 0.55) 0, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.08' stroke-width='0.8'%3E%3Cpath d='M44 12l6 10-6 10-6-10z'/%3E%3Ccircle cx='44' cy='44' r='3'/%3E%3Cpath d='M12 44l10-6 10 6-10 6zM56 44l10-6 10 6-10 6zM44 56l6 10-6 10-6-10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.arch-image-frame {
+  border-radius: 999px 999px 1rem 1rem;
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.2), rgba(255, 253, 249, 0.9));
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-ink shadow-gold transition-all duration-200 hover:bg-gold-bright hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2;
+}
+
+.btn-maroon {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-6 py-2.5 text-sm font-semibold text-ivory shadow-sacred transition-all duration-200 hover:bg-maroon-light hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2;
+}
+
+.btn-outline-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold bg-transparent px-6 py-2.5 text-sm font-semibold text-ivory transition-all duration-200 hover:bg-gold/15 focus:outline-none focus:ring-2 focus:ring-gold;
+}
+
+.btn-outline-maroon {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-maroon/40 bg-ivory-card px-6 py-2.5 text-sm font-semibold text-maroon transition-all duration-200 hover:border-maroon hover:bg-maroon hover:text-ivory focus:outline-none focus:ring-2 focus:ring-maroon;
+}
+
+.form-label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft;
+}
+
+.form-input {
+  @apply w-full rounded-xl border border-gold/40 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition focus:border-maroon focus:outline-none focus:ring-2 focus:ring-maroon/15;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
