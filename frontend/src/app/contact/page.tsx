@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Award, Mail, MapPin, Phone } from "lucide-react";
 import { fetchBootstrapData } from "@/lib/api";
 import { sanitizeWhatsappHref } from "@/lib/format";
 import { ContactForm } from "@/components/features/ContactForm";
@@ -48,14 +48,25 @@ export default async function ContactPage() {
                     <Phone className="mt-0.5 h-5 w-5 shrink-0 text-maroon" />
                     <div>
                       <p className="font-semibold text-ink">Phone</p>
-                      <p>{settings.phone}</p>
+                      <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`} className="hover:text-maroon">
+                        {settings.phone}
+                      </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-5 w-5 shrink-0 text-maroon" />
                     <div>
                       <p className="font-semibold text-ink">Email</p>
-                      <p className="break-all">{settings.email}</p>
+                      <a href={`mailto:${settings.email.replace(" (placeholder)", "")}`} className="break-words hover:text-maroon">
+                        {settings.email}
+                      </a>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Award className="mt-0.5 h-5 w-5 shrink-0 text-maroon" />
+                    <div>
+                      <p className="font-semibold text-ink">ABN</p>
+                      <p>{settings.abn_placeholder}</p>
                     </div>
                   </li>
                 </ul>

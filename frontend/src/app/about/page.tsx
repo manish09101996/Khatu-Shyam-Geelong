@@ -55,9 +55,19 @@ export default async function AboutPage() {
                 Whether you have lived in Australia for decades, recently arrived as a family or student, or simply wish to explore Hindu spirituality and Indian culture in a peaceful, respectful setting, you are warmly welcomed into our Shyam family.
               </p>
               <div className="rounded-2xl border border-gold/45 bg-ivory-warm p-5 text-sm text-ink-soft">
-                <p className="font-semibold text-maroon">Governance &amp; Registration Note</p>
+                <p className="font-semibold text-maroon">Official Registration &amp; Location</p>
                 <p className="mt-1">
-                  {settings.abn_placeholder}. Official committee records, verified temple address, and registration details will be published here once formally confirmed. No fake claims, testimonials, or tax-deductible statements are displayed on this website.
+                  <strong>{settings.abn_placeholder}</strong> · {settings.address} · Phone:{" "}
+                  <a href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`} className="text-maroon hover:underline">
+                    {settings.phone}
+                  </a>{" "}
+                  · Email:{" "}
+                  <a href={`mailto:${settings.email}`} className="text-maroon hover:underline">
+                    {settings.email}
+                  </a>
+                </p>
+                <p className="mt-1.5 text-xs text-ink-muted">
+                  Regular temple timings and tax-deductible status are not claimed unless officially confirmed by the Society.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 pt-2">

@@ -42,7 +42,7 @@ export default async function TempleDarshanPage() {
           <div className="mb-10 flex items-start gap-3 rounded-2xl border border-gold/50 bg-gold-soft/45 p-4 text-sm text-ink">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-maroon" />
             <p>
-              <strong>Editable Placeholder Notice:</strong> Official temple timings and street address are intentionally displayed as TBC until verified by the committee. Administrators can update every entry directly from the <strong>Admin Dashboard → Temple &amp; Darshan</strong>.
+              <strong>Schedule Notice:</strong> Our location is <strong>{settings.address}</strong>. Regular Aarti and opening hours are shown as TBC until confirmed by the committee and can be updated anytime from the <strong>Admin Dashboard → Temple &amp; Darshan</strong>.
             </p>
           </div>
 

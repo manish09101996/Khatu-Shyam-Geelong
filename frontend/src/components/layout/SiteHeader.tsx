@@ -184,14 +184,20 @@ export function SiteHeader() {
               <MapPin className="h-3.5 w-3.5 text-gold-bright" aria-hidden="true" />
               {t.topBar.location}
             </span>
-            <span className="hidden items-center gap-1 text-ivory/90 md:inline-flex">
+            <a
+              href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}
+              className="hidden items-center gap-1 text-ivory/90 transition hover:text-gold-bright md:inline-flex"
+            >
               <Phone className="h-3.5 w-3.5 text-gold-bright" aria-hidden="true" />
               {settings.phone}
-            </span>
-            <span className="hidden items-center gap-1 text-ivory/90 xl:inline-flex">
+            </a>
+            <a
+              href={`mailto:${settings.email.replace(" (placeholder)", "")}`}
+              className="hidden items-center gap-1 text-ivory/90 transition hover:text-gold-bright xl:inline-flex"
+            >
               <Mail className="h-3.5 w-3.5 text-gold-bright" aria-hidden="true" />
               {settings.email.replace(" (placeholder)", "")}
-            </span>
+            </a>
           </div>
 
           <div className="flex items-center gap-3">

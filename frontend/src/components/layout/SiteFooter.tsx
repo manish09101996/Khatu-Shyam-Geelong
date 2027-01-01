@@ -174,16 +174,24 @@ export function SiteFooter({ events = [] }: { events?: EventItem[] }) {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  <span>{settings.phone}</span>
+                  <a
+                    href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}
+                    className="transition hover:text-gold-bright"
+                  >
+                    {settings.phone}
+                  </a>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  <span className="break-words">
+                  <a
+                    href={`mailto:${settings.email.replace(" (placeholder)", "")}`}
+                    className="break-words transition hover:text-gold-bright"
+                  >
                     {settings.email.replace(" (placeholder)", "")}
                     {settings.email.includes("(placeholder)") && (
                       <span className="block text-[11px] text-ivory/60">(placeholder email – editable in Admin)</span>
                     )}
-                  </span>
+                  </a>
                 </li>
               </ul>
             </div>
