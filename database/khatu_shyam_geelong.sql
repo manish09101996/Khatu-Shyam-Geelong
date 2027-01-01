@@ -1,12 +1,9 @@
 -- =====================================================================
 -- Khatu Shyam Geelong - Cultural and Educational Society, Australia
 -- Complete MySQL / MariaDB Schema & Verified Seed Data
--- Compatible with XAMPP phpMyAdmin, MySQL 8+, and MariaDB 10.4+
--- Generated: 2027-01-02 (Australia/Melbourne)
+-- Compatible with Hostinger, cPanel phpMyAdmin, XAMPP, MySQL 8+, MariaDB 10.4+
+-- NOTE: Select your database in phpMyAdmin BEFORE importing/running this SQL.
 -- =====================================================================
-
-CREATE DATABASE IF NOT EXISTS `khatu_shyam_geelong` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `khatu_shyam_geelong`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
