@@ -4,7 +4,9 @@ const nextConfig = {
     unoptimized: true,
   },
   async rewrites() {
-    const apiBase = process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000";
+    // Only proxy to external Laravel backend when BACKEND_INTERNAL_URL is explicitly set
+    const apiBase = process.env.BACKEND_INTERNAL_URL;
+    if (!apiBase) return [];
     return [
       {
         source: "/api/backend/:path*",

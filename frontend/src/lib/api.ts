@@ -78,7 +78,48 @@ export interface BootstrapPayload {
   page_blocks: PageBlock[];
 }
 
+function normalizeBootstrap(raw: Partial<BootstrapPayload>): BootstrapPayload {
+  return {
+    settings: { ...fallbackSettings, ...(raw.settings || {}) } as SiteSettings,
+    banner: (raw.banner || fallbackBanner) as HomeBanner,
+    announcements:
+      Array.isArray(raw.announcements) && raw.announcements.length > 0
+        ? (raw.announcements as AnnouncementItem[])
+        : fallbackAnnouncements,
+    timings:
+      Array.isArray(raw.timings) && raw.timings.length > 0
+        ? (raw.timings as TempleTimingItem[])
+        : fallbackTimings,
+    events: Array.isArray(raw.events) ? (raw.events as EventItem[]) : fallbackEvents,
+    programs: Array.isArray(raw.programs)
+      ? (raw.programs as ProgramItem[])
+      : fallbackPrograms,
+    gallery: Array.isArray(raw.gallery)
+      ? (raw.gallery as GalleryItem[])
+      : fallbackGallery,
+    page_blocks:
+      Array.isArray(raw.page_blocks) && raw.page_blocks.length > 0
+        ? (raw.page_blocks as PageBlock[])
+        : fallbackPageBlocks,
+  };
+}
+
 export async function fetchBootstrapData(): Promise<BootstrapPayload> {
+  // Server-side: query Hostinger MySQL directly when DATABASE_URL is configured (no Laravel server needed)
+  if (
+    typeof window === "undefined" &&
+    !process.env.BACKEND_INTERNAL_URL &&
+    (process.env.DATABASE_URL || process.env.DB_HOST)
+  ) {
+    try {
+      const { getBootstrapFromMySQL } = await import("./mysqlApi");
+      const data = await getBootstrapFromMySQL();
+      return normalizeBootstrap(data as unknown as Partial<BootstrapPayload>);
+    } catch {
+      return normalizeBootstrap({});
+    }
+  }
+
   try {
     const res = await fetch(`${API_BASE}/public/bootstrap`, {
       cache: "no-store",
@@ -86,36 +127,8 @@ export async function fetchBootstrapData(): Promise<BootstrapPayload> {
     });
     if (!res.ok) throw new Error("Backend unavailable");
     const json = await res.json();
-    const data = json.data || json;
-    return {
-      settings: { ...fallbackSettings, ...(data.settings || {}) },
-      banner: data.banner || fallbackBanner,
-      announcements:
-        Array.isArray(data.announcements) && data.announcements.length > 0
-          ? data.announcements
-          : fallbackAnnouncements,
-      timings:
-        Array.isArray(data.timings) && data.timings.length > 0
-          ? data.timings
-          : fallbackTimings,
-      events: Array.isArray(data.events) ? data.events : fallbackEvents,
-      programs: Array.isArray(data.programs) ? data.programs : fallbackPrograms,
-      gallery: Array.isArray(data.gallery) ? data.gallery : fallbackGallery,
-      page_blocks:
-        Array.isArray(data.page_blocks) && data.page_blocks.length > 0
-          ? data.page_blocks
-          : fallbackPageBlocks,
-    };
+    return normalizeBootstrap(json.data || json);
   } catch {
-    return {
-      settings: fallbackSettings,
-      banner: fallbackBanner,
-      announcements: fallbackAnnouncements,
-      timings: fallbackTimings,
-      events: fallbackEvents,
-      programs: fallbackPrograms,
-      gallery: fallbackGallery,
-      page_blocks: fallbackPageBlocks,
-    };
+    return normalizeBootstrap({});
   }
 }
